@@ -1,5 +1,5 @@
-import "./DirectMessaging.css";
-import MessageArchive from "./MessageArchive";
+import "../styles/DirectMessaging.css";
+import MessageArchive from "../components/MessageArchive";
 
 function DirectMessaging() {
   return (

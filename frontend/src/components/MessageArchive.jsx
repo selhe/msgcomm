@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import "./MessageArchive.css";
+import "../styles/MessageArchive.css";
 
 const messages = [
   { text: "Hey!", side: "left", time: "10:00 AM" },
