@@ -1,0 +1,87 @@
+import Conversation from "../components/Conversation";
+import profile from "../assets/profile.svg";
+import hamburgerMenu from "../assets/hamburder-menu.svg";
+import MessageArchive from "../components/MessageArchive";
+import "../styles/Inbox.css";
+
+const Inbox = () => {
+  const testConversations = [
+    {
+      firstName: "John",
+      lastName: "Doe",
+      prevMessage:
+        "Hi there, I'm interested in buying a pair of shoes from you",
+    },
+    {
+      firstName: "Jane",
+      lastName: "Doe",
+      prevMessage: "Why aren't you responding...",
+    },
+    {
+      firstName: "Bob",
+      lastName: "Jones",
+      prevMessage: "Wait, do you think you can do $50 instead of $70?",
+    },
+    {
+      firstName: "John2",
+      lastName: "Doe",
+      prevMessage: "I'm confused, so you can't sell me those shoes?",
+    },
+    {
+      firstName: "Jane",
+      lastName: "Doe",
+      prevMessage: "Why aren't you responding...",
+    },
+    {
+      firstName: "Bob",
+      lastName: "Jones",
+      prevMessage: "Wait, do you think you can do $50 instead of $70?",
+    },
+    {
+      firstName: "John2",
+      lastName: "Doe",
+      prevMessage: "I'm confused, so you can't sell me those shoes?",
+    },
+    {
+      firstName: "Jane",
+      lastName: "Doe",
+      prevMessage: "Why aren't you responding...",
+    },
+    {
+      firstName: "Bob",
+      lastName: "Jones",
+      prevMessage: "Wait, do you think you can do $50 instead of $70?",
+    },
+    {
+      firstName: "John2",
+      lastName: "Doe",
+      prevMessage: "I'm confused, so you can't sell me those shoes?",
+    },
+  ];
+
+  return (
+    <div className="inbox-container">
+      <div className="inbox-header">
+        <img
+          src={hamburgerMenu}
+          alt="hamburger menu"
+          className="hamburger-menu"
+        />
+        <h1>Inbox</h1>
+      </div>
+      <div className="inbox-list">
+        {testConversations.map((person, index) => (
+          <Conversation
+            key={person.firstName + person.lastName + index}
+            image={profile}
+            firstName={person.firstName}
+            lastName={person.lastName}
+            prevMessage={person.prevMessage}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Inbox;
