@@ -1,30 +1,54 @@
 from flask import Blueprint, request, jsonify
-from datetime import datetime
+from pydantic import BaseModel, ValidationError
+from . import db 
 
 bp = Blueprint("routes", __name__)
 
-messages = []
-next_id = 1
+#Added new Message Model for pydantic
+class MessageModel(BaseModel):
+    sender_id: int
+    recipient_id: int
+    content: str
 
 @bp.route("/api/messages", methods=["GET"])
 def get_messages():
-    return jsonify(messages)
+    from .models import Message
+    all_messages = Message.query.all()
+    result = [
+        {
+            "id": m.id,
+            "sender_id": m.sender_id,
+            "recipient_id": m.recipient_id,
+            "content": m.content,
+            "timestamp": m.timestamp.isoformat() + "Z"
+        }
+        for m in all_messages
+    ]
+    return jsonify(result)
 
 @bp.route("/api/messages", methods=["POST"])
 def create_message():
-    global next_id
+    from .models import Message
     data = request.get_json()
 
-    if not data or not all(k in data for k in ("sender","recipient","content")):
-        return jsonify({"error": "Missing sender, recipient, or content"}), 400
+    try:
+        message_data = MessageModel(**data)
+    except ValidationError as e:
+        return jsonify({"error": e.errors()}), 400
 
-    message = {
-        "id": next_id,
-        "sender_id": data.get("sender_id"),
-        "recipient_id": data.get("recipient_id"),
-        "content": data.get("content"),
-        "timestamp": datetime.utcnow().isoformat() + "Z"
-    }
-    messages.append(message)
-    next_id += 1
-    return jsonify(message), 201
+    message = Message(
+        sender_id=message_data.sender_id,
+        recipient_id=message_data.recipient_id,
+        content=message_data.content
+    )
+    db.session.add(message)
+    db.session.commit()
+
+    return jsonify({
+        "id": message.id,
+        "sender_id": message.sender_id,
+        "recipient_id": message.recipient_id,
+        "content": message.content,
+        "timestamp": message.timestamp.isoformat() + "Z"
+    }), 201
+    #U can fill out the rest of POST here
