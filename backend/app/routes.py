@@ -14,9 +14,14 @@ def get_messages():
 def create_message():
     global next_id
     data = request.get_json()
+
+    if not data or not all(k in data for k in ("sender","recipient","content")):
+        return jsonify({"error": "Missing sender, recipient, or content"}), 400
+
     message = {
         "id": next_id,
-        "sender": data.get("sender"),
+        "sender_id": data.get("sender_id"),
+        "recipient_id": data.get("recipient_id"),
         "content": data.get("content"),
         "timestamp": datetime.utcnow().isoformat() + "Z"
     }
