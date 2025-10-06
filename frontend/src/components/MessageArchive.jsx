@@ -70,36 +70,34 @@ function MessageArchive() {
   };
 
   return (
-    <>
-      <div className="white-box">
-        {messages.map((message, index) => (
-          <div key={index} className="message-container">
+    <div className="white-box">
+      {messages.map((message, index) => (
+        <div key={index} className="message-container">
+          {message.side === "left" && <button className="btn"></button>}
+          <div
+            className={
+              message.side === "left"
+                ? "message-wrapper-left"
+                : "message-wrapper-right"
+            }
+          >
             <div
               className={
                 message.side === "left"
-                  ? "message-wrapper-left"
-                  : "message-wrapper-right"
+                  ? "message-box-left"
+                  : "message-box-right"
               }
+              onClick={() => handleToggleTimeStamp(index)}
             >
-              <div
-                className={
-                  message.side === "left"
-                    ? "message-box-left"
-                    : "message-box-right"
-                }
-                onClick={() => handleToggleTimeStamp(index)}
-              >
-                {message.text}
-              </div>
-              {visibleTimeStamps[index] && (
-                <div className="time-stamp">{message.time}</div>
-              )}
+              {message.text}
             </div>
+            {visibleTimeStamps[index] && (
+              <div className="time-stamp">{message.time}</div>
+            )}
           </div>
-        ))}
-        <div ref={bottomRef} />
-      </div>
-    </>
+        </div>
+      ))}
+    </div>
   );
 }
 
