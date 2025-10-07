@@ -1,7 +1,6 @@
 import Conversation from "../components/Conversation";
 import profile from "../assets/profile.svg";
 import hamburgerMenu from "../assets/hamburder-menu.svg";
-import MessageArchive from "../components/MessageArchive";
 import "../styles/Inbox.css";
 
 const Inbox = () => {
