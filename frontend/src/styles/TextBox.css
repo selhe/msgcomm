@@ -1,0 +1,36 @@
+.text-box {
+  display: flex;
+  background-color: white;
+  width: 100%;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.text-box > input {
+  height: 30px;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 16px;
+  flex-grow: 1;
+  background-color: white;
+  color: black;
+  outline: 0;
+  border: 0;
+  font-size: 12pt;
+}
+
+.send-button {
+  background-color: transparent;
+}
+
+.send-button:hover {
+  filter: brightness(2.5);
+}
+
+.send-button:active {
+  filter: brightness(4);
+}
