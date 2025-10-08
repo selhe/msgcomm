@@ -1,0 +1,33 @@
+.inbox-container {
+  max-width: 30%;
+  min-width: 500px;
+  background-color: #ffffff;
+  height: 100%;
+  z-index: 2;
+}
+
+.inbox-header {
+  background-color: #333333;
+  height: 150px;
+  width: 100%;
+  box-shadow: 0 10px 5px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.inbox-header > h1 {
+  margin: 0;
+  color: #ffc733;
+  font-weight: 400;
+  font-size: 48px;
+}
+
+.hamburger-menu {
+  margin-left: 24px;
+}
+
+.inbox-list {
+  height: 100%;
+  overflow-y: scroll;
+}
