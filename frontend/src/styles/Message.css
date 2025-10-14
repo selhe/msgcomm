@@ -1,33 +1,32 @@
-.background {
-  background-color: #005239;
-  height: 100vh;
-  flex-grow: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.history-container {
-  width: 70%;
-  height: 85%;
-  z-index: 1;
-}
 
 .direct-message-container {
   width: 100%;
   height: 100%;
+  z-index: 1;
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
 }
 
 .message-header {
+  display: flex;
   width: 100%;
-  height: 5%;
+  height: 60px;
+  padding: 8px 8px;
   background-color: rgb(204, 204, 204);
-  color: black;
   margin-bottom: 0;
-  text-align: center;
+  text-align: left;
+  z-index: 2;
+  
+}
+.message-header > button {
+    display:flex;
+    font-size: 20px;
+    font-weight: 400;
+    padding: 8px 8px;
+    align-items: center;
+    background: none;
+    color: black;  
 }
 
 .text-input {
@@ -44,10 +43,3 @@
   margin-left: 8px;
 }
 
-.gmu-logo {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  width: 150px;
-  z-index: 0;
-}
