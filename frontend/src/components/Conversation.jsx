@@ -2,8 +2,15 @@ import "../styles/Conversation.css";
 import continueArrow from "../assets/continue.svg";
 
 const Conversation = ({ image, lastName, firstName, prevMessage }) => {
+  
+  const handleClick = () => {
+    console.log(`test: clicked ${firstName} ${lastName}`);
+  };
+  
   return (
-    <div className="conversation-container">
+    <div className="conversation-container"
+        onClick={handleClick}
+    >
       <div className="left-container">
         <div className="conversation-image">
           <img src={image} alt="profile" className="profile-image" />

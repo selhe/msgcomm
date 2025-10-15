@@ -1,11 +1,17 @@
 .conversation-container {
   display: flex;
-  height: 133px;
+  height: 120px;
   width: 100%;
   flex-direction: row;
   justify-content: space-between;
-  border-bottom: 1px #d3d6d3 solid;
+  border-bottom: 1px #999999 solid;
+  
 }
+
+.conversation-container:hover {
+  cursor: pointer;
+}
+
 
 .left-container {
   display: flex;
@@ -31,7 +37,7 @@
 }
 
 .profile-image {
-  height: 84px;
+  height: 54px;
 }
 
 .conversation-text {
@@ -47,7 +53,7 @@ h3 {
 }
 
 .conversation-text > p {
-  color: #727579;
+  color: #4b4d50;
   font-weight: 400;
   font-size: 16px;
   margin: 0;

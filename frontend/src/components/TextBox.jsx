@@ -11,7 +11,7 @@ const TextBox = () => {
       return;
     }
 
-    console.log("send");
+    console.log(`send ${text}`);
 
     // SEND MESSAGE LOGIC HERE
   };
