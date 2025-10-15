@@ -4,11 +4,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px #d3d6d3 solid;
+  border-bottom: 1px #999999 solid;
 }
 
 .search-bar {
-  background-color: #eaeaea;
+  background-color: #ffffff;
   border-radius: 100px;
   width: 95%;
   height: 32px;
