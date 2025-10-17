@@ -4,6 +4,7 @@
   background-color: #dddddd;
   height: 100%;
   z-index: 2;
+  border: 2px dashed red;
 }
 
 .inbox-header {
@@ -14,7 +15,6 @@
   display: flex;
   align-items: center;
   gap: 40px;
-
 }
 
 .inbox-header > h1 {
