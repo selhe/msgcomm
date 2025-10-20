@@ -1,0 +1,32 @@
+.search-bar-container {
+  width: 100%;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px #999999 solid;
+}
+
+.search-bar {
+  background-color: #ffffff;
+  border-radius: 100px;
+  width: 95%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.search-bar > img {
+  margin-left: 8px;
+  margin-right: 8px;
+}
+
+.search-bar > input {
+  background-color: transparent;
+  border: 0;
+  font-size: 12pt;
+  outline: 0;
+  color: #727579;
+  flex-grow: 1;
+}

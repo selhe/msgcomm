@@ -1,6 +1,9 @@
+import { useState } from "react";
+
 import Conversation from "../components/Conversation";
 import profile from "../assets/profile.svg";
 import hamburgerMenu from "../assets/hamburder-menu.svg";
+import SearchBar from "../components/SearchBar";
 import "../styles/Inbox.css";
 
 const Inbox = () => {
@@ -58,6 +61,10 @@ const Inbox = () => {
     },
   ];
 
+  const [conversations, setConversations] = useState(testConversations);
+  const [filteredConversations, setFilteredConversations] =
+    useState(conversations);
+
   return (
     <div className="inbox-container">
       <div className="inbox-header">
@@ -68,8 +75,12 @@ const Inbox = () => {
         />
         <h1>Inbox</h1>
       </div>
+      <SearchBar
+        conversations={conversations}
+        setFilteredConversations={setFilteredConversations}
+      />
       <div className="inbox-list">
-        {testConversations.map((person, index) => (
+        {filteredConversations.map((person, index) => (
           <Conversation
             key={person.firstName + person.lastName + index}
             image={profile}
