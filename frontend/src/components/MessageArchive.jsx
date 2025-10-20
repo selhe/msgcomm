@@ -52,7 +52,7 @@ const messages = [
   { text: "And here’s the last one!", side: "right", time: "10:23 AM" },
 ];
 
-function MessageArchive() {
+const MessageArchive = () => {
   const bottomRef = useRef(null);
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -99,6 +99,6 @@ function MessageArchive() {
       ))}
     </div>
   );
-}
+};
 
 export default MessageArchive;
