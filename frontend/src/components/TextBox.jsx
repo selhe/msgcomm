@@ -9,13 +9,13 @@ let item_id = 0;
 
 const TextBox = () => {
   const [text, setText] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   const sendMessage = async () => {
     // Check if text is empty
-    if (text.length === 0) {
-      return;
-    }
+    if (text.trim().length === 0) return;
 
+    setIsSending(true);
     console.log(`sending: ${text}`);
 
     // SEND MESSAGE LOGIC HERE
@@ -44,6 +44,8 @@ const TextBox = () => {
       setText("");
     } catch (error) {
       console.error("Error sending message: ", error);
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -59,7 +61,7 @@ const TextBox = () => {
       <button
         className="send-button"
         onClick={(e) => sendMessage()}
-        disabled={text.length === 0}
+        disabled={text.length === 0 || isSending}
       >
         <img src={send} alt="send button" />
       </button>
