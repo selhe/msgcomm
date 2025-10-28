@@ -8,7 +8,6 @@ conversation_status_enum = ENUM('open', 'closed', 'blocked', name='conversation_
 
 #Message object
 class Message(db.Model):
-# id: String
     id = db.Column(db.String, primary_key=True)
     type = db.Column(message_type_enum, nullable=False, default='text')
     item_id = db.Column(db.String, nullable=False)
