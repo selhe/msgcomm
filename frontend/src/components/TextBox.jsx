@@ -90,7 +90,7 @@ const TextBox = () => {
         {showMediaMenu && (
           <div className="upload-menu" ref={uploadMenuRef}>
             <label>
-              <input type="file" onChange={handleMediaUpload} hidden />
+              <input type="file" multiple onChange={handleMediaUpload} hidden />
               <img src={upload_files} alt="upload button" />
             </label>
           </div>
