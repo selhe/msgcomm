@@ -16,9 +16,7 @@ class Message(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     last_message_id = db.Column(db.String)
-    last_message_date = db.Column(db.DateTime)
-    buyer_last_read_msg_id = db.Column(db.String, nullable=True)
-    seller_last_read_msg_id = db.Column(db.String, nullable=True) 
+    last_message_date = db.Column(db.DateTime) 
     
     buyer_unread_count = db.Column(db.Integer, default=0)
     seller_unread_count = db.Column(db.Integer, default=0)
@@ -36,6 +34,10 @@ class Conversation(db.Model):
     status = db.Column(conversation_status_enum, nullable=False, default='open')
     conversation = db.relationship('Conversation', backref=db.backref('messages', lazy='dynamic'))
     attachment = db.relationship('Attachment', backref='message', lazy='dynamic')
+    buyer_last_read_msg_id = db.Column(db.String, nullable=True)
+    seller_last_read_msg_id = db.Column(db.String, nullable=True)
+    
+    #HIHIHIHIHIHIHHIHIHIHIHIHIHHIHIHIHIHIHI
 
 class Attachment(db.Model):
     id = db.Column(db.String, primary_key=True)
