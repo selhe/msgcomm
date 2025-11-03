@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import "../styles/TextBox.css";
 import send from "../assets/send.svg";
+import upload_button from "../assets/upload-button.svg";
+import upload_files from "../assets/upload-files.svg";
 
 let sender_id = 0;
 let recipient_id = 1;
@@ -10,6 +12,9 @@ let item_id = 0;
 const TextBox = () => {
   const [text, setText] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const [showMediaMenu, setMediaMenu] = useState(false);
+
+  const uploadMenuRef = useRef(null);
 
   const sendMessage = async () => {
     // Check if text is empty
@@ -49,8 +54,48 @@ const TextBox = () => {
     }
   };
 
+  const handleMediaUpload = (e) => {
+    const files = Array.from(e.target.files);
+    console.log("Files uploaded: ", files);
+    setMediaMenu(false);
+    e.target.value = null;
+  };
+
+  useEffect(() => {
+    const handleClickOutsideMenu = (event) => {
+      if (
+        uploadMenuRef.current &&
+        !uploadMenuRef.current.contains(event.target)
+      )
+        setMediaMenu(false);
+    };
+
+    if (showMediaMenu) window.addEventListener("click", handleClickOutsideMenu);
+
+    return () => window.removeEventListener("click", handleClickOutsideMenu);
+  }, [showMediaMenu]);
+
   return (
     <div className="text-box">
+      <div className="media-upload-container">
+        <button
+          className="media-upload-button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setMediaMenu((prev) => !prev);
+          }}
+        >
+          <img src={upload_button} alt="upload menu button" />
+        </button>
+        {showMediaMenu && (
+          <div className="upload-menu" ref={uploadMenuRef}>
+            <label>
+              <input type="file" multiple onChange={handleMediaUpload} hidden />
+              <img src={upload_files} alt="upload button" />
+            </label>
+          </div>
+        )}
+      </div>
       <input
         type="text"
         value={text}

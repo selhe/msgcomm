@@ -70,7 +70,7 @@ const MessageArchive = () => {
   };
 
   return (
-    <div className="white-box">
+    <div className="message-window">
       {messages.map((message, index) => (
         <div key={index} className="message-container">
           {message.side === "left" && <button className="btn"></button>}
@@ -97,6 +97,7 @@ const MessageArchive = () => {
           </div>
         </div>
       ))}
+      <div ref={bottomRef} />
     </div>
   );
 };
