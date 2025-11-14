@@ -64,15 +64,23 @@ const Inbox = () => {
   const [conversations, setConversations] = useState(testConversations);
   const [filteredConversations, setFilteredConversations] =
     useState(conversations);
+  const [showHamburgerMenu, setHamburgerMenu] = useState(false);
 
   return (
     <div className="inbox-container">
       <div className="inbox-header">
-        <img
-          src={hamburgerMenu}
-          alt="hamburger menu"
-          className="hamburger-menu"
-        />
+        <div className="hamburger-container">
+          <button
+            className="hamburger-button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setHamburgerMenu((prev) => !prev);
+            }}
+          >
+            <img src={hamburgerMenu} alt="hamburger menu" />
+          </button>
+          {showHamburgerMenu && <div className="hamburger-menu" />}
+        </div>
         <h1>Inbox</h1>
       </div>
       <SearchBar

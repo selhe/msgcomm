@@ -26,9 +26,35 @@
   font-size: 24px;
 }
 
-.hamburger-menu {
+.hamburger-container {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hamburger-button {
+  background-color: transparent;
+  object-fit: contain;
+  cursor: pointer;
+  padding: 0;
+}
+
+button img {
   margin-left: 24px;
-  width: 24px;
+  width: 32px;
+}
+
+.hamburger-menu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  height: 3000%;
+  top: 90px;
+  left: 10px;
+  background-color: white;
+  border-radius: 10px;
+  border: 2px solid rgb(128, 128, 128);
 }
 
 .inbox-list {
