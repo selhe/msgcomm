@@ -65,6 +65,7 @@ const Inbox = () => {
   const [filteredConversations, setFilteredConversations] =
     useState(conversations);
   const [showHamburgerMenu, setHamburgerMenu] = useState(false);
+  const [menuScreen, setMenuScreen] = useState("main");
 
   return (
     <div className="inbox-container">
@@ -75,11 +76,37 @@ const Inbox = () => {
             onClick={(e) => {
               e.stopPropagation();
               setHamburgerMenu((prev) => !prev);
+              setMenuScreen("main");
             }}
           >
             <img src={hamburgerMenu} alt="hamburger menu" />
           </button>
-          {showHamburgerMenu && <div className="hamburger-menu" />}
+          {showHamburgerMenu && (
+            <div className="hamburger-menu-container">
+              {menuScreen === "main" && (
+                <div className="hamburger-menu">
+                  <button
+                    className="menu-button"
+                    onClick={() => setMenuScreen("themes")}
+                  >
+                    Themes
+                  </button>
+                </div>
+              )}
+              {menuScreen === "themes" && (
+                <div className="hamburger-menu">
+                  <button className="menu-button">Light</button>
+                  <button className="menu-button">Dark</button>
+                  <button
+                    className="menu-button"
+                    onClick={() => setMenuScreen("main")}
+                  >
+                    Back
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
         <h1>Inbox</h1>
       </div>

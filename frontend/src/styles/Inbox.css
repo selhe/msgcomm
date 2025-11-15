@@ -44,7 +44,7 @@ button img {
   width: 32px;
 }
 
-.hamburger-menu {
+.hamburger-menu-container {
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -55,6 +55,23 @@ button img {
   background-color: white;
   border-radius: 10px;
   border: 2px solid rgb(128, 128, 128);
+
+  align-items: center;
+}
+
+.hamburger-menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.menu-button {
+  background-color: transparent;
+  color: black;
+  border: 2px dashed black;
+
+  font-size: large;
+  margin: 10px;
 }
 
 .inbox-list {
