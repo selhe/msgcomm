@@ -1,3 +1,10 @@
+body.light {
+  --bg-color: #dddddd;
+}
+
+body.dark {
+  --bg-color: ##333333;
+}
 .direct-message-container {
   width: 100%;
   height: 100%;

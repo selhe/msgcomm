@@ -1,15 +1,25 @@
+body.light {
+  --bg-color: #dddddd;
+  --header-color: #333333;
+}
+
+body.dark {
+  --bg-color: ##333333;
+  --header-color: #333333;
+}
+
 .inbox-container {
   display: flex;
   flex-direction: column;
   max-width: 50%;
   min-width: 30%;
-  background-color: #dddddd;
+  background-color: var(--bg-color);
   height: 100%;
   z-index: 2;
 }
 
 .inbox-header {
-  background-color: #333333;
+  background-color: var(--header-color);
   height: 150px;
   width: 100%;
   box-shadow: -9px 1px 5px 5px #00000034;
@@ -50,7 +60,7 @@ button img {
   flex-direction: column;
   width: 300px;
   height: 3000%;
-  top: 90px;
+  top: 85px;
   left: 10px;
   background-color: white;
   border-radius: 10px;

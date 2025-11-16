@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { ThemeContext } from "../components/ThemeContext";
 
 import Conversation from "../components/Conversation";
 import profile from "../assets/profile.svg";
@@ -66,6 +67,7 @@ const Inbox = () => {
     useState(conversations);
   const [showHamburgerMenu, setHamburgerMenu] = useState(false);
   const [menuScreen, setMenuScreen] = useState("main");
+  const { theme, setTheme } = useContext(ThemeContext);
 
   return (
     <div className="inbox-container">
@@ -95,8 +97,18 @@ const Inbox = () => {
               )}
               {menuScreen === "themes" && (
                 <div className="hamburger-menu">
-                  <button className="menu-button">Light</button>
-                  <button className="menu-button">Dark</button>
+                  <button
+                    className="menu-button"
+                    onClick={() => setTheme("light")}
+                  >
+                    Light
+                  </button>
+                  <button
+                    className="menu-button"
+                    onClick={() => setTheme("dark")}
+                  >
+                    Dark
+                  </button>
                   <button
                     className="menu-button"
                     onClick={() => setMenuScreen("main")}
