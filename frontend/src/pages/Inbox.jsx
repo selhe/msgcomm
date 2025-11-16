@@ -113,12 +113,20 @@ const Inbox = () => {
                   <button
                     className="menu-button"
                     onClick={() => setTheme("light")}
+                    style={{
+                      backgroundColor:
+                        theme === "light" ? "gray" : "transparent",
+                    }}
                   >
                     Light
                   </button>
                   <button
                     className="menu-button"
                     onClick={() => setTheme("dark")}
+                    style={{
+                      backgroundColor:
+                        theme === "dark" ? "gray" : "transparent",
+                    }}
                   >
                     Dark
                   </button>
