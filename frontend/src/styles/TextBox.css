@@ -2,6 +2,8 @@ body.light {
   /*TEXT INPUT COLORS*/
   --input-bg-color: white;
 
+  --upload-button-filter: brightness(100%);
+
   /*UPLOAD MENU COLOR*/
   --upload-bg-color: white;
   --upload-border-color: gray;
@@ -11,6 +13,8 @@ body.light {
 body.dark {
   /*TEXT INPUT COLORS*/
   --input-bg-color: #333333;
+
+  --upload-button-filter: brightness(50%);
 
   /*UPLOAD MENU COLOR*/
   --upload-bg-color: #333333;
@@ -41,6 +45,18 @@ body.dark {
   object-fit: contain;
   background-color: transparent;
   cursor: pointer;
+}
+
+.media-upload-button img {
+  filter: var(--upload-button-filter);
+}
+
+.media-upload-button:hover {
+  filter: brightness(1.5);
+}
+
+.media-upload-button:active {
+  filter: brightness(2.4);
 }
 
 .upload-menu {
@@ -82,10 +98,11 @@ label img {
   width: 40%;
   height: 40%;
   object-fit: contain;
+  filter: var(--upload-button-filter);
 }
 
-.upload-menu label:hovor {
-  filter: brightness(2.5);
+.upload-menu label img:hover {
+  filter: brightness(2);
 }
 
 .text-box > input {
@@ -104,10 +121,14 @@ label img {
   background-color: transparent;
 }
 
+.send-button img {
+  filter: var(--upload-button-filter);
+}
+
 .send-button:hover {
   filter: brightness(2.5);
 }
 
 .send-button:active {
-  filter: brightness(4);
+  filter: brightness(5.5);
 }
