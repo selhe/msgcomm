@@ -1,11 +1,25 @@
 body.light {
-  --bg-color: #dddddd;
+  /*HEADER COLORS*/
   --header-color: #333333;
+
+  /*INBOX COLORS*/
+  --bg-color: #dddddd;
+
+  /*HAMBURGER MENU COLORS*/
+  --hamburger-bg-color: white;
+  --hamburger-txt-color: black;
 }
 
 body.dark {
-  --bg-color: ##333333;
-  --header-color: #333333;
+  /*HEADER COLORS*/
+  --header-color: #222222;
+
+  /*INBOX COLORS*/
+  --bg-color: #333333;
+
+  /*HAMBURGER MENU COLORS*/
+  --hamburger-bg-color: #333333;
+  --hamburger-txt-color: white;
 }
 
 .inbox-container {
@@ -62,9 +76,9 @@ button img {
   height: 50%;
   top: 135px;
   left: 10px;
-  background-color: white;
+  background-color: var(--hamburger-bg-color);
   border-radius: 10px;
-  border: 2px solid rgb(128, 128, 128);
+  border: 2px solid var(--border-color);
 
   align-items: center;
 }
@@ -89,7 +103,7 @@ button img {
 .hamburger-header::after,
 .hamburger-menu::after {
   content: "";
-  background: black;
+  background: var(--border-color);
   position: absolute;
   bottom: 0;
   left: 10%;
@@ -107,7 +121,7 @@ button img {
 
 .menu-button {
   background-color: transparent;
-  color: black;
+  color: var(--hamburger-txt-color);
 
   font-size: large;
   margin: 10px;

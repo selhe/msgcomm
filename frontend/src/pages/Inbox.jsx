@@ -95,7 +95,7 @@ const Inbox = () => {
                     setMenuScreen("main");
                   }}
                 >
-                  {menuScreen === "main" ? "X" : "<"}
+                  {menuScreen === "main" ? "⤬" : "⇱"}
                 </button>
               </div>
               {menuScreen === "main" && (
@@ -125,7 +125,7 @@ const Inbox = () => {
                 </div>
               )}
               <div className="hamburger-footer">
-                <button className="menu-button">SETTINGS</button>
+                <button className="menu-button">⚙ settings</button>
               </div>
             </div>
           )}
