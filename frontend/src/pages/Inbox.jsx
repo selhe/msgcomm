@@ -72,7 +72,7 @@ const Inbox = () => {
   return (
     <div className="inbox-container">
       <div className="inbox-header">
-        <div className="hamburger-container">
+        <div className="hamburger-buttonr">
           <button
             className="hamburger-button"
             onClick={(e) => {
@@ -84,7 +84,20 @@ const Inbox = () => {
             <img src={hamburgerMenu} alt="hamburger menu" />
           </button>
           {showHamburgerMenu && (
-            <div className="hamburger-menu-container">
+            <div className="hamburger-container">
+              <div className="hamburger-header">
+                <button
+                  className="menu-button"
+                  onClick={() => {
+                    if (menuScreen === "main") {
+                      setHamburgerMenu((prev) => !prev);
+                    }
+                    setMenuScreen("main");
+                  }}
+                >
+                  {menuScreen === "main" ? "X" : "<"}
+                </button>
+              </div>
               {menuScreen === "main" && (
                 <div className="hamburger-menu">
                   <button
@@ -109,14 +122,11 @@ const Inbox = () => {
                   >
                     Dark
                   </button>
-                  <button
-                    className="menu-button"
-                    onClick={() => setMenuScreen("main")}
-                  >
-                    Back
-                  </button>
                 </div>
               )}
+              <div className="hamburger-footer">
+                <button className="menu-button">SETTINGS</button>
+              </div>
             </div>
           )}
         </div>
