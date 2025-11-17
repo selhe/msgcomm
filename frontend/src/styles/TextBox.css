@@ -1,6 +1,30 @@
+body.light {
+  /*TEXT INPUT COLORS*/
+  --input-bg-color: white;
+
+  --upload-button-filter: brightness(100%);
+
+  /*UPLOAD MENU COLOR*/
+  --upload-bg-color: white;
+  --upload-border-color: gray;
+  --upload-border-dashed-color: rgba(128, 128, 128, 0.5);
+}
+
+body.dark {
+  /*TEXT INPUT COLORS*/
+  --input-bg-color: #333333;
+
+  --upload-button-filter: brightness(50%);
+
+  /*UPLOAD MENU COLOR*/
+  --upload-bg-color: #333333;
+  --upload-border-color: black;
+  --upload-border-dashed-color: black;
+}
+
 .text-box {
   display: flex;
-  background-color: white;
+  background-color: var(--input-bg-color);
   width: 100%;
   flex-direction: row;
   align-items: center;
@@ -23,6 +47,18 @@
   cursor: pointer;
 }
 
+.media-upload-button img {
+  filter: var(--upload-button-filter);
+}
+
+.media-upload-button:hover {
+  filter: brightness(1.5);
+}
+
+.media-upload-button:active {
+  filter: brightness(2.4);
+}
+
 .upload-menu {
   position: absolute;
   display: flex;
@@ -31,8 +67,8 @@
   bottom: 80px;
   left: 5px;
   border-radius: 15px;
-  background: white;
-  border: 2px solid gray;
+  background: var(--upload-bg-color);
+  border: 2px solid var(--upload-border-color);
   box-shadow: 8px;
   z-index: 3;
   overflow: hidden;
@@ -55,17 +91,18 @@
   height: 100%;
   box-sizing: border-box;
   gap: 8px;
-  border: 2px dashed rgba(128, 128, 128, 0.5);
+  border: 2px dashed var(--upload-border-dashed-color);
 }
 
 label img {
   width: 40%;
   height: 40%;
   object-fit: contain;
+  filter: var(--upload-button-filter);
 }
 
-.upload-menu label:hovor {
-  filter: brightness(2.5);
+.upload-menu label img:hover {
+  filter: brightness(2);
 }
 
 .text-box > input {
@@ -74,8 +111,8 @@ label img {
   border-radius: 10px;
   padding: 8px 16px;
   flex-grow: 1;
-  background-color: white;
-  color: black;
+  background-color: var(--input-bg-color);
+  color: var(--search-txt-color);
   outline: 0;
   font-size: 12pt;
 }
@@ -84,10 +121,14 @@ label img {
   background-color: transparent;
 }
 
+.send-button img {
+  filter: var(--upload-button-filter);
+}
+
 .send-button:hover {
   filter: brightness(2.5);
 }
 
 .send-button:active {
-  filter: brightness(4);
+  filter: brightness(5.5);
 }

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { ThemeContext } from "../components/ThemeContext";
 
 import Conversation from "../components/Conversation";
 import profile from "../assets/profile.svg";
@@ -64,15 +65,79 @@ const Inbox = () => {
   const [conversations, setConversations] = useState(testConversations);
   const [filteredConversations, setFilteredConversations] =
     useState(conversations);
+  const [showHamburgerMenu, setHamburgerMenu] = useState(false);
+  const [menuScreen, setMenuScreen] = useState("main");
+  const { theme, setTheme } = useContext(ThemeContext);
 
   return (
     <div className="inbox-container">
       <div className="inbox-header">
-        <img
-          src={hamburgerMenu}
-          alt="hamburger menu"
-          className="hamburger-menu"
-        />
+        <div className="hamburger-buttonr">
+          <button
+            className="hamburger-button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setHamburgerMenu((prev) => !prev);
+              setMenuScreen("main");
+            }}
+          >
+            <img src={hamburgerMenu} alt="hamburger menu" />
+          </button>
+          {showHamburgerMenu && (
+            <div className="hamburger-container">
+              <div className="hamburger-header">
+                <button
+                  className="menu-button"
+                  onClick={() => {
+                    if (menuScreen === "main") {
+                      setHamburgerMenu((prev) => !prev);
+                    }
+                    setMenuScreen("main");
+                  }}
+                >
+                  {menuScreen === "main" ? "⤬" : "⇱"}
+                </button>
+              </div>
+              {menuScreen === "main" && (
+                <div className="hamburger-menu">
+                  <button
+                    className="menu-button"
+                    onClick={() => setMenuScreen("themes")}
+                  >
+                    Themes
+                  </button>
+                </div>
+              )}
+              {menuScreen === "themes" && (
+                <div className="hamburger-menu">
+                  <button
+                    className="menu-button"
+                    onClick={() => setTheme("light")}
+                    style={{
+                      backgroundColor:
+                        theme === "light" ? "gray" : "transparent",
+                    }}
+                  >
+                    Light
+                  </button>
+                  <button
+                    className="menu-button"
+                    onClick={() => setTheme("dark")}
+                    style={{
+                      backgroundColor:
+                        theme === "dark" ? "gray" : "transparent",
+                    }}
+                  >
+                    Dark
+                  </button>
+                </div>
+              )}
+              <div className="hamburger-footer">
+                <button className="menu-button">⚙ settings</button>
+              </div>
+            </div>
+          )}
+        </div>
         <h1>Inbox</h1>
       </div>
       <SearchBar

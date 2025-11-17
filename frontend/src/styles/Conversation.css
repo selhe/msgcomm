@@ -1,17 +1,31 @@
+body.light {
+  /**BORDER COLOR*/
+  --border-color: #999999;
+
+  /*TEXT COLOR*/
+  --h3-color: black;
+  --p-color: #4b4d50;
+}
+
+body.dark {
+  --border-color: black;
+
+  --h3-color: white;
+  --p-color: gray;
+}
+
 .conversation-container {
   display: flex;
   height: 120px;
   width: 100%;
   flex-direction: row;
   justify-content: space-between;
-  border-bottom: 1px #999999 solid;
-  
+  border-bottom: 1px var(--border-color) solid;
 }
 
 .conversation-container:hover {
   cursor: pointer;
 }
-
 
 .left-container {
   display: flex;
@@ -46,14 +60,14 @@
 }
 
 h3 {
-  color: black;
+  color: var(--h3-color);
   font-weight: 400;
   font-size: 24px;
   margin: 0;
 }
 
 .conversation-text > p {
-  color: #4b4d50;
+  color: var(--p-color);
   font-weight: 400;
   font-size: 16px;
   margin: 0;
