@@ -3,12 +3,12 @@ from datetime import datetime
 from . import db
 from .models import Conversation, Message, Attachment
 
-bp = Blueprint("routes", __name__)
+bp = Blueprint("routes", __name__, url_prefix="/api")
 
 # -------------------------------------------
 # CREATE A NEW CONVERSATION
 # -------------------------------------------
-@bp.route("/api/conversations", methods=["POST"])
+@bp.route("/conversations", methods=["POST"])
 def create_conversation():
     data = request.get_json()
 
@@ -35,7 +35,7 @@ def create_conversation():
 # -------------------------------------------
 # GET ALL CONVERSATIONS
 # -------------------------------------------
-@bp.route("/api/conversations", methods=["GET"])
+@bp.route("/conversations", methods=["GET"])
 def get_conversations():
     conversations = Conversation.query.all()
     out = []
@@ -60,7 +60,7 @@ def get_conversations():
 # -------------------------------------------
 # SEND A MESSAGE IN A CONVERSATION
 # -------------------------------------------
-@bp.route("/api/conversations/<int:conversation_id>/messages", methods=["POST"])
+@bp.route("/conversations/<int:conversation_id>/messages", methods=["POST"])
 def send_message(conversation_id):
     data = request.get_json()
 
@@ -94,7 +94,7 @@ def send_message(conversation_id):
 # -------------------------------------------
 # GET ALL MESSAGES FOR A CONVERSATION
 # -------------------------------------------
-@bp.route("/api/conversations/<int:conversation_id>/messages", methods=["GET"])
+@bp.route("/conversations/<int:conversation_id>/messages", methods=["GET"])
 def get_messages(conversation_id):
     msgs = Message.query.filter_by(conversation_id=conversation_id)\
                         .order_by(Message.created_at.asc())\
@@ -116,7 +116,7 @@ def get_messages(conversation_id):
 # -------------------------------------------
 # ADD ATTACHMENT TO MESSAGE
 # -------------------------------------------
-@bp.route("/api/messages/<int:message_id>/attachments", methods=["POST"])
+@bp.route("/messages/<int:message_id>/attachments", methods=["POST"])
 def upload_attachment(message_id):
     data = request.get_json()
 
