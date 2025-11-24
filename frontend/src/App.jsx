@@ -1,11 +1,16 @@
 import "./styles/App.css";
-import DirectMessaging from "./pages/DirectMessaging";
+import Inbox from "./pages/Inbox";
+import Message from "./pages/Message";
+import { ThemeContext, ThemeProvider } from "./components/ThemeContext";
 
 function App() {
   return (
-    <>
-      <DirectMessaging />
-    </>
+    <ThemeProvider>
+      <div className="container">
+        <Inbox />
+        <Message />
+      </div>
+    </ThemeProvider>
   );
 }
 

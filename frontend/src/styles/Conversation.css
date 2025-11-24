@@ -1,0 +1,97 @@
+body.light {
+  /**BORDER COLOR*/
+  --border-color: #999999;
+
+  /*TEXT COLOR*/
+  --h3-color: black;
+  --p-color: #4b4d50;
+}
+
+body.dark {
+  --border-color: black;
+
+  --h3-color: white;
+  --p-color: gray;
+}
+
+.conversation-container {
+  display: flex;
+  height: 120px;
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  border-bottom: 1px var(--border-color) solid;
+}
+
+.conversation-container:hover {
+  cursor: pointer;
+}
+
+.left-container {
+  display: flex;
+  height: 100%;
+  width: 80%;
+  flex-direction: row;
+  align-items: center;
+}
+
+.right-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-right: 40px;
+}
+
+.conversation-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: fit-content;
+}
+
+.profile-image {
+  height: 54px;
+}
+
+.conversation-text {
+  height: fit-content;
+  width: calc(70% - 40px);
+}
+
+h3 {
+  color: var(--h3-color);
+  font-weight: 400;
+  font-size: 24px;
+  margin: 0;
+}
+
+.conversation-text > p {
+  color: var(--p-color);
+  font-weight: 400;
+  font-size: 16px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.conversation-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: flex-end;
+  background-color: transparent;
+}
+
+.conversation-button:hover {
+  border: none;
+}
+
+.conversation-button:active {
+  border: none;
+}
+
+.conversation-button > img {
+  width: 16px;
+}

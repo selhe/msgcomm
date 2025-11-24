@@ -52,7 +52,7 @@ const messages = [
   { text: "And here’s the last one!", side: "right", time: "10:23 AM" },
 ];
 
-function MessageArchive() {
+const MessageArchive = () => {
   const bottomRef = useRef(null);
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -70,37 +70,36 @@ function MessageArchive() {
   };
 
   return (
-    <>
-      <div className="white-box">
-        {messages.map((message, index) => (
-          <div key={index} className="message-container">
+    <div className="message-window">
+      {messages.map((message, index) => (
+        <div key={index} className="message-container">
+          {message.side === "left" && <button className="btn"></button>}
+          <div
+            className={
+              message.side === "left"
+                ? "message-wrapper-left"
+                : "message-wrapper-right"
+            }
+          >
             <div
               className={
                 message.side === "left"
-                  ? "message-wrapper-left"
-                  : "message-wrapper-right"
+                  ? "message-box-left"
+                  : "message-box-right"
               }
+              onClick={() => handleToggleTimeStamp(index)}
             >
-              <div
-                className={
-                  message.side === "left"
-                    ? "message-box-left"
-                    : "message-box-right"
-                }
-                onClick={() => handleToggleTimeStamp(index)}
-              >
-                {message.text}
-              </div>
-              {visibleTimeStamps[index] && (
-                <div className="time-stamp">{message.time}</div>
-              )}
+              {message.text}
             </div>
+            {visibleTimeStamps[index] && (
+              <div className="time-stamp">{message.time}</div>
+            )}
           </div>
-        ))}
-        <div ref={bottomRef} />
-      </div>
-    </>
+        </div>
+      ))}
+      <div ref={bottomRef} />
+    </div>
   );
-}
+};
 
 export default MessageArchive;

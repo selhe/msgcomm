@@ -1,0 +1,43 @@
+body.light {
+  --search-bg-color: #ffffff;
+  --search-txt-color: #727579;
+}
+
+body.dark {
+  --search-bg-color: #4b4d50;
+  --search-txt-color: rgb(175, 175, 175);
+}
+
+.search-bar-container {
+  background-color: transparent;
+  width: 100%;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px var(--border-color) solid;
+}
+
+.search-bar {
+  background-color: var(--search-bg-color);
+  border-radius: 100px;
+  width: 95%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.search-bar > img {
+  margin-left: 8px;
+  margin-right: 8px;
+}
+
+.search-bar > input {
+  background-color: transparent;
+  border: 0;
+  font-size: 12pt;
+  outline: 0;
+  color: var(--search-txt-color);
+  flex-grow: 1;
+}
