@@ -4,7 +4,8 @@ import continueArrow from "../assets/continue.svg";
 const Conversation = ({ image, lastName, firstName, prevMessage }) => {
   
   const handleClick = () => {
-    console.log(`test: clicked ${firstName} ${lastName}`);
+    //console.log(`test: clicked ${firstName} ${lastName}`);
+    onSelect(id);
   };
   
   return (

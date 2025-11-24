@@ -25,19 +25,15 @@ const TextBox = () => {
 
     // SEND MESSAGE LOGIC HERE
     try {
-      const response = await fetch("http://localhost:5000/api/messages", {
+      const response = await fetch("http://localhost:5000/api/conversations/${conversation_id}/messages", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          sender_id: sender_id++,
-          recipient_id: recipient_id++,
-          conversation_id: conversation_id,
-          item_id: item_id++,
+          sender_id,
           content: text,
-          read: false,
-          delivered: false,
+          type: "text"
         }),
       });
 
