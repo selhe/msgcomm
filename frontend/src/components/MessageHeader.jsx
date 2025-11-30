@@ -68,14 +68,15 @@ const MessageHeader = () => {
       if (author.profile_pic_url != null) setProfilePic(author.profile_pic_url);
     };
 
-    retrieveListingName();
+    /* Uncomment when central backend database is connected */
+    //retrieveListingName();
   }, []);
 
   return (
     <div className="message-header">
       <button>
         <img src={profilePic} alt="pfp" className="profile-image" />
-        {listingName + "-" + author}
+        {/* {listingName + "-" + author} */ "John Doe"}
       </button>
     </div>
   );
