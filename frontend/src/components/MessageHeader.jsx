@@ -20,23 +20,12 @@ const MessageHeader = () => {
     }
   };
 
-  const getListingName = async (item_id) => {
+  const getListing = async (item_id) => {
     try {
       //Prolly change the fetch address
       const res = await fetch(`http://localhost:5000/api/listings/${item_id}`);
       const data = await res.json();
       return data;
-    } catch (err) {
-      return null;
-    }
-  };
-
-  const getListingAuthor = async (item_id) => {
-    try {
-      //Prolly change the fetch address
-      const res = await fetch(`http://localhost:5000/api/listings/${item_id}`);
-      const data = await res.json();
-      return data.author_id;
     } catch (err) {
       return null;
     }
@@ -55,17 +44,24 @@ const MessageHeader = () => {
 
   useEffect(() => {
     const retrieveListingName = async () => {
-      const item_id = await getListingID();
-      if (item_id === null) return;
+      try {
+        const item_id = await getListingID();
+        if (item_id === null) return;
 
-      const name = await getListingName(item_id);
-      if (name != null) setListingName(name);
+        const listing = await getListing(item_id);
+        if (listing === null) return;
 
-      const author = await getListingAuthor(item_id);
-      if (author != null) return;
+        if (listing.title != null) setListingName(listing.title);
 
-      if (author.name != null) setAuthorName(author.name);
-      if (author.profile_pic_url != null) setProfilePic(author.profile_pic_url);
+        const author = await getAuthorInfo(listing.author_id);
+        if (author === null) return;
+
+        if (author.name != null) setAuthorName(author.name);
+        if (author.profile_pic_url != null)
+          setProfilePic(author.profile_pic_url);
+      } catch (err) {
+        console.error("Error retrieving item information: ", err);
+      }
     };
 
     /* Uncomment when central backend database is connected */
