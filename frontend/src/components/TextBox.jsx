@@ -5,12 +5,11 @@ import upload_button from "../assets/upload-button.svg";
 import upload_files from "../assets/upload-files.svg";
 
 let sender_id = 0;
-let recipient_id = 1;
 let conversation_id = 0;
-let item_id = 0;
 
 const TextBox = () => {
   const [text, setText] = useState("");
+  const [files, setFiles] = useState([]);
   const [isSending, setIsSending] = useState(false);
   const [showMediaMenu, setMediaMenu] = useState(false);
 
@@ -25,28 +24,40 @@ const TextBox = () => {
 
     // SEND MESSAGE LOGIC HERE
     try {
-      const response = await fetch("http://localhost:5000/api/messages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          sender_id: sender_id++,
-          recipient_id: recipient_id++,
-          conversation_id: conversation_id,
-          item_id: item_id++,
-          content: text,
-          read: false,
-          delivered: false,
-        }),
-      });
+      const response = await fetch(
+        "http://localhost:5000/api/conversations/${conversation_id}/messages",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            sender_id,
+            content: text || "",
+            type: files.length > 0 ? "attachment" : "text",
+          }),
+        }
+      );
 
-      if (!response.ok) throw new Error("Network response was not ok");
+      const msgData = await resMessage.json();
+      const messageId = msgData.message_id;
+      console.log("Message saved:", msgData.content);
 
-      const data = await response.json();
-      console.log("Message saved:", data);
+      for (const file of files) {
+        const fileData = new FormData();
+        fileData.append("file", file);
+
+        await fetch(
+          "http://localhost:5000/api/messages/${messageId}/attachments",
+          {
+            method: "POST",
+            body: fileData,
+          }
+        );
+      }
 
       setText("");
+      setFiles([]);
     } catch (error) {
       console.error("Error sending message: ", error);
     } finally {
@@ -55,7 +66,8 @@ const TextBox = () => {
   };
 
   const handleMediaUpload = (e) => {
-    const files = Array.from(e.target.files);
+    const tmpFiles = Array.from(e.target.files);
+    setFiles((prev) => [...prev, ...tmpFiles]);
     console.log("Files uploaded: ", files);
     setMediaMenu(false);
     e.target.value = null;

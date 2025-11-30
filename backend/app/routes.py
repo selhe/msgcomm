@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from datetime import datetime
 from . import db
 from .models import Conversation, Message, Attachment
+import os
 
 bp = Blueprint("routes", __name__)
 
@@ -118,15 +119,23 @@ def get_messages(conversation_id):
 # -------------------------------------------
 @bp.route("/api/messages/<int:message_id>/attachments", methods=["POST"])
 def upload_attachment(message_id):
-    data = request.get_json()
-
-    if "file_url" not in data:
+    if "file" not in request.files:
         return jsonify({"error": "file_url required"}), 400
+    
+    file = request.files["file"]
+    
+    # saving locally for now
+    upload_dir = "uploads"
+    os.makedirs(upload_dir, exist_ok = True)
+    upload_path = os.path.join(upload_dir, file.filename)
+    file.save(upload_path)
+
+    new_file_url = f"/uploads/{file.filename}"
 
     attach = Attachment(
         message_id=message_id,
         type="attachment",
-        file_url=data["file_url"]
+        file_url=new_file_url
     )
 
     db.session.add(attach)
