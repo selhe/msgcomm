@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from datetime import datetime
 from . import db
 from .models import Conversation, Message, Attachment, User
+from sqlalchemy import or_
 
 bp = Blueprint("routes", __name__, url_prefix="/api")
 
@@ -33,11 +34,23 @@ def create_conversation():
 
 
 # -------------------------------------------
-# GET ALL CONVERSATIONS
+# GET ALL CONVERSATIONS BY USER ID
 # -------------------------------------------
 @bp.route("/conversations", methods=["GET"])
 def get_conversations():
-    conversations = Conversation.query.all()
+
+    user_id = request.args.get("user_id")
+
+    if not user_id:
+        return jsonify({"error": "user_id is required"}), 400
+
+    conversations = db.session.query(Conversation).filter(
+        or_(
+            Conversation.seller_id == user_id,
+            Conversation.buyer_id == user_id
+        )
+    ).all()
+
     out = []
 
     for c in conversations:
