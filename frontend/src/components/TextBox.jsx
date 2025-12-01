@@ -75,12 +75,11 @@ const TextBox = () => {
   const handleMediaUpload = (e) => {
     const tmpFiles = Array.from(e.target.files);
     setFiles((prev) => [...prev, ...tmpFiles]);
-    setMediaMenu(false);
     e.target.value = null;
-    console.log("Files uploaded: ", files);
   };
 
-  useEffect(() => {
+  /* UNINTENDED BEHAVIOR */
+  /*useEffect(() => {
     const handleClickOutsideMenu = (event) => {
       if (
         uploadMenuRef.current &&
@@ -92,7 +91,7 @@ const TextBox = () => {
     if (showMediaMenu) window.addEventListener("click", handleClickOutsideMenu);
 
     return () => window.removeEventListener("click", handleClickOutsideMenu);
-  }, [showMediaMenu]);
+  }, [showMediaMenu]);*/
 
   return (
     <div className="text-box">
@@ -112,6 +111,34 @@ const TextBox = () => {
               <input type="file" multiple onChange={handleMediaUpload} hidden />
               <img src={upload_files} alt="upload button" />
             </label>
+            {files.length > 0 && (
+              <div className="files-menu">
+                {files.map((file, i) => (
+                  <label
+                    key={i}
+                    onClick={() => {
+                      setFiles((prev) =>
+                        prev.filter((_, index) => index !== i)
+                      );
+                      setMediaMenu(true);
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.textContent = "Remove File";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.textContent =
+                        file.name.length > 50
+                          ? file.name.slice(0, 50) + "…"
+                          : file.name;
+                    }}
+                  >
+                    {file.name.length > 50
+                      ? file.name.slice(0, 50) + "…"
+                      : file.name}
+                  </label>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
