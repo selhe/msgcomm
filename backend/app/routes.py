@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 from datetime import datetime
 from . import db
-from .models import Conversation, Message, Attachment
+from .models import Conversation, Message, Attachment, User
 
 bp = Blueprint("routes", __name__, url_prefix="/api")
 
@@ -133,3 +133,45 @@ def upload_attachment(message_id):
     db.session.commit()
 
     return jsonify({"attachment_id": attach.id}), 201
+
+# -------------------------------------------
+# ADD USER
+# -------------------------------------------
+@bp.route("/users", methods=["POST"])
+def create_user():
+    data = request.get_json()
+
+    if "first_name" not in data or "last_name" not in data:
+        return jsonify({"error": "needs first name and last name"}), 400
+    
+    user = User(
+        first_name=data["first_name"],
+        last_name=data["last_name"]
+    )
+
+    db.session.add(user)
+    db.session.commit()
+
+    return jsonify({"user_id": user.id}), 201
+
+# -------------------------------------------
+# GET USER DATA
+# -------------------------------------------
+@bp.route("/users/<int:user_id>", methods=["GET"])
+def get_user_data_by_id(user_id):
+
+    user = db.session.get(User, user_id)
+    if not user:
+        return jsonify({"error": "user id not found"}), 400
+    
+    out = {
+        "first_name": user.first_name,
+        "last_name": user.last_name
+    }
+    
+    return jsonify(out), 200
+    
+    
+
+
+

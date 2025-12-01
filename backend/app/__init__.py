@@ -11,7 +11,7 @@ def create_app():
 
     # MySQL RDS connection
     app.config["SQLALCHEMY_DATABASE_URI"] = (
-        "mysql+pymysql://admin:adminMsgComm@msgcommdb.cbci680aq1tu.us-east-2.rds.amazonaws.com:3306/msgcomm_db"
+        "mysql+pymysql://admin:adminMsgComm@msgcommdb.cbci680aq1tu.us-east-2.rds.amazonaws.com:3306/msgcomm"
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
