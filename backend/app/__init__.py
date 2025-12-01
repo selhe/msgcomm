@@ -9,21 +9,23 @@ migrate = Migrate()
 def create_app():
     app = Flask(__name__)
 
+    # MySQL RDS connection
     app.config["SQLALCHEMY_DATABASE_URI"] = (
         "mysql+pymysql://admin:adminMsgComm@msgcommdb.cbci680aq1tu.us-east-2.rds.amazonaws.com:3306/msgcomm_db"
     )
-
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-    # INIT EXTENSIONS
+    # ⭐ FIXED CORS CONFIG
+    CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=False)
+
+    # Init extensions
     db.init_app(app)
     migrate.init_app(app, db)
-    CORS(app)
 
-    # Import models so Flask-Migrate can detect them
+    # Import models first
     from . import models
 
-    # REGISTER BLUEPRINTS
+    # Register routes AFTER CORS + db
     from .routes import bp
     app.register_blueprint(bp)
 
