@@ -4,8 +4,8 @@ import send from "../assets/send.svg";
 import upload_button from "../assets/upload-button.svg";
 import upload_files from "../assets/upload-files.svg";
 
-let sender_id = 0;
-let conversation_id = 0;
+let sender_id = 1;
+let conversation_id = 1;
 
 const TextBox = () => {
   const [text, setText] = useState("");
@@ -16,8 +16,13 @@ const TextBox = () => {
   const uploadMenuRef = useRef(null);
 
   const sendMessage = async () => {
-    // Check if text is empty
-    if (text.trim().length === 0) return;
+    // Check if text and attachments are empty
+    const hasText = text.trim().length > 0;
+    const hasFiles = files.length > 0;
+    if (!hasText && !hasFiles) {
+      console.log(`cannot send empty message`);
+      return;
+    }
 
     setIsSending(true);
     console.log(`sending: ${text}`);
@@ -25,7 +30,9 @@ const TextBox = () => {
     // SEND MESSAGE LOGIC HERE
     try {
       const response = await fetch(
-        "http://localhost:5000/api/conversations/${conversation_id}/messages",
+        "http://localhost:5000/api/conversations/" +
+          conversation_id +
+          "/messages",
         {
           method: "POST",
           headers: {
@@ -39,7 +46,7 @@ const TextBox = () => {
         }
       );
 
-      const msgData = await resMessage.json();
+      const msgData = await response.json();
       const messageId = msgData.message_id;
       console.log("Message saved:", msgData.content);
 
@@ -48,7 +55,7 @@ const TextBox = () => {
         fileData.append("file", file);
 
         await fetch(
-          "http://localhost:5000/api/messages/${messageId}/attachments",
+          "http://localhost:5000/api/messages/" + messageId + "/attachments",
           {
             method: "POST",
             body: fileData,
@@ -68,9 +75,9 @@ const TextBox = () => {
   const handleMediaUpload = (e) => {
     const tmpFiles = Array.from(e.target.files);
     setFiles((prev) => [...prev, ...tmpFiles]);
-    console.log("Files uploaded: ", files);
     setMediaMenu(false);
     e.target.value = null;
+    console.log("Files uploaded: ", files);
   };
 
   useEffect(() => {
@@ -118,7 +125,7 @@ const TextBox = () => {
       <button
         className="send-button"
         onClick={(e) => sendMessage()}
-        disabled={text.length === 0 || isSending}
+        disabled={(text.length === 0 && files.length === 0) || isSending}
       >
         <img src={send} alt="send button" />
       </button>
