@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from datetime import datetime
 from . import db
 from .models import Conversation, Message, Attachment, User
-from sqlalchemy import or_
+from sqlalchemy import or_, desc
 import os
 
 bp = Blueprint("routes", __name__, url_prefix="/api")
@@ -50,7 +50,9 @@ def get_conversations():
             Conversation.seller_id == user_id,
             Conversation.buyer_id == user_id
         )
-    ).all()
+    ).order_by(
+        desc(Conversation.last_message_date),
+        desc(Conversation.created_at)).all()
 
     out = []
 
@@ -67,6 +69,32 @@ def get_conversations():
             "seller_unread_count": c.seller_unread_count,
             "status": c.status
         })
+
+    return jsonify(out), 200
+
+# -------------------------------------------
+# GET ALL CONVERSATIONS BY CONVERSATION ID
+# -------------------------------------------
+@bp.route("/conversations/<int:cid>", methods=["GET"])
+def get_conversation_by_id(cid):
+
+    if not cid:
+        return jsonify({"error": "conversation_id is required"}), 400
+
+    conversation = db.session.query(Conversation).filter(Conversation.id == cid).one()
+
+    out = {
+        "id": conversation.id,
+        "item_id": conversation.item_id,
+        "buyer_id": conversation.buyer_id,
+        "seller_id": conversation.seller_id,
+        "created_at": conversation.created_at.isoformat(),
+        "last_message_id": conversation.last_message_id,
+        "last_message_date": conversation.last_message_date.isoformat() if conversation.last_message_date else None,
+        "buyer_unread_count": conversation.buyer_unread_count,
+        "seller_unread_count": conversation.seller_unread_count,
+        "status": conversation.status
+    }
 
     return jsonify(out), 200
 

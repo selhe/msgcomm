@@ -14,3 +14,8 @@ export async function getConversationsByUserId(userId) {
   const res = await api.get(`/conversations?user_id=${userId}`);
   return res.data;
 }
+
+export async function getConversationById(cid) {
+  const res = await api.get(`/conversations/${cid}`);
+  return res.data;
+}
