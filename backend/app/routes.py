@@ -149,7 +149,14 @@ def get_messages(conversation_id):
             "sender_id": m.sender_id,
             "type": m.type,
             "content": m.content,
-            "created_at": m.created_at.isoformat()
+            "created_at": m.created_at.isoformat(),
+            "attachments": [
+                {
+                    "id": a.id,
+                    "file_url": a.file_url 
+                } 
+                for a in m.attachments.all()
+            ]
         })
 
     return jsonify(out), 200
@@ -166,12 +173,12 @@ def upload_attachment(message_id):
     file = request.files["file"]
     
     # saving locally for now
-    upload_dir = "uploads"
+    upload_dir = "app/static/uploads"
     os.makedirs(upload_dir, exist_ok = True)
     upload_path = os.path.join(upload_dir, file.filename)
     file.save(upload_path)
 
-    new_file_url = f"/uploads/{file.filename}"
+    new_file_url = f"/static/uploads/{file.filename}"
 
     attach = Attachment(
         message_id=message_id,

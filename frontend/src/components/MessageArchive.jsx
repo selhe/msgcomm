@@ -2,6 +2,7 @@ import "../styles/MessageArchive.css";
 import { useEffect, useState, useRef, useContext } from "react";
 import { fetchMessages, getMessagesByConversation } from "../services/message";
 import { UserContext } from "../context/UserContext";
+import { API_URL } from "../services/api";
 
 export default function MessageArchive({ conversationId }) {
   const [messages, setMessages] = useState([]);
@@ -70,6 +71,36 @@ export default function MessageArchive({ conversationId }) {
               onClick={() => handleToggleTimeStamp(index)}
             >
               {message.content}
+              {message.attachments.map((attachment) => {
+                const isImage =
+                  attachment.file_url &&
+                  /\.(jpg|jpeg|png|gif|webp|bmp|svg)$/i.test(
+                    attachment.file_url
+                  );
+
+                return isImage ? (
+                  <img
+                    key={attachment.id}
+                    src={`${API_URL.replace("/api", "")}${attachment.file_url}`}
+                    alt="File Not Found"
+                    className="message-attachment"
+                  />
+                ) : (
+                  <a
+                    key={attachment.id}
+                    href={`${API_URL.replace("/api", "")}${
+                      attachment.file_url
+                    }`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="attachment-link"
+                  >
+                    {" "}
+                    <br />
+                    {"Download Attachment: " + attachment.file_url}
+                  </a>
+                );
+              })}
             </div>
             {visibleTimeStamps[index] && (
               <div className="time-stamp">

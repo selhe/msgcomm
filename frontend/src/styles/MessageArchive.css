@@ -67,6 +67,17 @@ body.dark {
   margin-left: auto;
 }
 
+.message-attachment {
+  max-width: 400px;
+  max-height: 400px;
+  width: auto;
+  height: auto;
+  margin-top: 5px;
+  border-radius: 8px;
+  display: block;
+  object-fit: cover;
+}
+
 .btn {
   width: 30px;
   height: 30px;
