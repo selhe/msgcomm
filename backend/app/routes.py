@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 from datetime import datetime
 from . import db
-from .models import Conversation, Message, Attachment, User
+from .models import Conversation, Message, Attachment, User, Listing
 from sqlalchemy import or_, desc
 import os
 
@@ -39,6 +39,8 @@ def create_conversation():
 # -------------------------------------------
 @bp.route("/conversations", methods=["GET"])
 def get_conversations():
+
+    # /conversations?user_id={user_id}
 
     user_id = request.args.get("user_id")
 
@@ -220,8 +222,58 @@ def get_user_data_by_id(user_id):
     }
     
     return jsonify(out), 200
-    
-    
 
+
+# -------------------------------------------
+# GET LISTING DATA
+# -------------------------------------------
+@bp.route("/listings/<int:listing_id>", methods=["GET"])
+def get_listing_data_by_id(listing_id):
+
+    listing = db.session.get(Listing, listing_id)
+    if not listing:
+        return jsonify({"error": "listing id not found"}), 400
+    
+    out = {
+        "title": listing.title,
+        "content": listing.content,
+        "author_id": listing.author_id,
+        "price": listing.price,
+        "sell_date": listing.sell_date.isoformat() if listing.sell_date else None,
+        "created_at": listing.created_at.isoformat() if listing.created_at else None,
+        "updated_at": listing.updated_at.isoformat() if listing.updated_at else None,
+        "deleted_at": listing.deleted_at.isoformat() if listing.deleted_at else None
+    }
+
+    return jsonify(out), 200
+
+# -------------------------------------------
+# ADD LISTING
+# -------------------------------------------
+@bp.route("/listings", methods=["POST"])
+def create_listing():
+    data = request.get_json()
+
+    if "title" not in data or "content" not in data or "author_id" not in data or "price" not in data:
+        return jsonify({"error": "needs title, content, author id, and price"}), 400
+    
+    if "sell_date" in data:
+        sell_date = datetime.fromisoformat(data["sell_date"])
+    else:
+        sell_date = None
+
+
+    listing = Listing(
+        title=data["title"],
+        content=data["content"],
+        author_id=data["author_id"],
+        price=data["price"],
+        sell_date=sell_date
+    )
+
+    db.session.add(listing)
+    db.session.commit()
+
+    return jsonify({"listing_id": listing.id}), 201
 
 

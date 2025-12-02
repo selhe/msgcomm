@@ -27,7 +27,11 @@ class Conversation(db.Model):
     __tablename__ = "conversation"
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    item_id = db.Column(db.String(255), nullable=False)
+    item_id = db.Column(
+        db.Integer,
+        db.ForeignKey("listing.id", ondelete="CASCADE"),
+        nullable=False
+    )
     buyer_id = db.Column(
         db.Integer,
         db.ForeignKey("user.id", ondelete="CASCADE"),
@@ -112,3 +116,30 @@ class User(db.Model):
 
     first_name = db.Column(db.String(255), nullable=False)
     last_name = db.Column(db.String(255), nullable=False)
+
+class Listing(db.Model):
+    __tablename__ = "listing"
+    
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+
+    title = db.Column(db.String(255), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+
+    author_id = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="CASCADE"), nullable=False)
+
+    price = db.Column(db.DECIMAL(10, 2), nullable=False)
+
+    sell_date = db.Column(db.DateTime, nullable=True)
+
+    created_at = db.Column(
+        db.DateTime, server_default=db.func.now(), nullable=False
+    )
+
+    updated_at = db.Column(
+        db.DateTime,
+        server_default=db.func.now(),
+        onupdate=db.func.now(),
+        nullable=False
+    )
+
+    deleted_at = db.Column(db.DateTime, nullable=True)

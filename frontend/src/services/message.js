@@ -22,6 +22,10 @@ export async function sendMessageByConversationAndUserId(
     throw "Needs a sender id";
   }
 
+  if (type == "text" && !content) {
+    throw "Content is needed with type text messages";
+  }
+
   const message = {
     sender_id: senderId,
     content: content,
