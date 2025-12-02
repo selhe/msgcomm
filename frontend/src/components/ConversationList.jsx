@@ -1,5 +1,7 @@
 import Conversation from "./Conversation";
 import profile from "../assets/profile.svg";
+import { useContext } from "react";
+import { UserContext } from "../context/UserContext";
 
 export default function ConversationList({ conversations, onSelect }) {
   console.log("LIST RECEIVED:", conversations);

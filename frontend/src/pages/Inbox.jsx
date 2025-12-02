@@ -8,27 +8,24 @@ import SearchBar from "../components/SearchBar";
 import hamburgerMenu from "../assets/hamburder-menu.svg";
 
 import "../styles/Inbox.css";
+import { getConversationsByUserId } from "../services/conversation";
 
 const Inbox = () => {
+  const { theme, setTheme } = useContext(ThemeContext);
+  const { userId } = useContext(UserContext);
+  const { setConversationId } = useContext(ConversationContext);
 
-  const {theme, setTheme} = useContext(ThemeContext);
-  const {userId} = useContext(UserContext);
-  const {setConversationId} = useContext(ConversationContext);
-
-  const[conversations, setConversations] = useState([]);
-  const[filteredConversations, setFilteredConversations] = useState([]);
+  const [conversations, setConversations] = useState([]);
+  const [filteredConversations, setFilteredConversations] = useState([]);
   const [showHamburgerMenu, setHamburgerMenu] = useState(false);
   const [menuScreen, setMenuScreen] = useState("main");
 
   useEffect(() => {
-    async function load(){
+    async function load() {
       if (!userId) return;
 
       try {
-        const res = await fetch(
-          `http://localhost:5000/api/conversations?user_id=${userId}`
-        );
-        const data = await res.json();
+        const data = await getConversationsByUserId(userId);
         setConversations(data);
         setFilteredConversations(data);
       } catch (err) {
