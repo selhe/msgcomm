@@ -54,7 +54,7 @@ export default function MessageArchive({ conversationId }) {
     <div className="message-window">
       {messages.map((message, index) => (
         <div key={index} className="message-container">
-          {message.sender_id !== userId && <button className="btn"></button>}
+          {/* {message.sender_id !== userId && <button className="btn"></button>} */}
           <div
             className={
               message.sender_id !== userId
