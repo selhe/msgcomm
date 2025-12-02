@@ -33,16 +33,13 @@ const TextBox = () => {
     console.log(`sending: ${trimmed}`);
 
     try {
-      console.log(
-        `conversation_id: ${conversationId}\nsender_id: ${userId}\ncontent: ${trimmed}`
-      );
-
       socket.emit(
         "send_message",
         {
           conversation_id: conversationId,
           sender_id: userId,
           content: trimmed || "",
+          type: files.length > 0 ? "attachment" : "text",
         },
         async (data) => {
           try {

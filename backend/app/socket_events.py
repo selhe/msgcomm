@@ -1,3 +1,4 @@
+from flask import jsonify
 from datetime import datetime
 from flask_socketio import emit, join_room, leave_room
 from flask import request
@@ -115,3 +116,5 @@ def handle_send_message(data):
             conv_payload,
             room=f"user_{uid}"
         )
+
+    return {"id": msg.id}
