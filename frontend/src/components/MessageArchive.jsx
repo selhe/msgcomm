@@ -19,7 +19,7 @@ export default function MessageArchive({ conversationId }) {
   useEffect(() => {
     async function load() {
       if (!conversationId) return;
-      const data = await fetchMessages(conversationId);
+      const data = await getMessagesByConversation(conversationId);
       setMessages(data);
       console.log(data);
     }

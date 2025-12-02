@@ -18,8 +18,8 @@ export async function sendMessageByConversationAndUserId(
   content,
   type
 ) {
-  if (!senderId || !content) {
-    throw "Needs a sender id and content";
+  if (!senderId) {
+    throw "Needs a sender id";
   }
 
   const message = {
