@@ -1,8 +1,15 @@
-import { api } from "./api";
+import { api, API_URL } from "./api";
 
 export async function getMessagesByConversation(cid) {
   const res = await api.get(`/conversations/${cid}/messages`);
   return res.data;
+}
+
+export async function fetchMessages(conversationId) {
+  const res = await fetch(
+    `${API_URL}/conversations/${conversationId}/messages`
+  );
+  return await res.json();
 }
 
 export async function sendMessageByConversationAndUserId(
