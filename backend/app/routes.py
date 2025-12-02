@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from datetime import datetime
 from . import db
 from .models import Conversation, Message, Attachment, User
-from sqlalchemy import or_
+from sqlalchemy import or_, desc
 
 bp = Blueprint("routes", __name__, url_prefix="/api")
 
@@ -49,7 +49,9 @@ def get_conversations():
             Conversation.seller_id == user_id,
             Conversation.buyer_id == user_id
         )
-    ).all()
+    ).order_by(
+        desc(Conversation.last_message_date),
+        desc(Conversation.created_at)).all()
 
     out = []
 
