@@ -28,8 +28,16 @@ class Conversation(db.Model):
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     item_id = db.Column(db.String(255), nullable=False)
-    buyer_id = db.Column(db.String(255), nullable=False)
-    seller_id = db.Column(db.String(255), nullable=False)
+    buyer_id = db.Column(
+        db.Integer,
+        db.ForeignKey("user.id", ondelete="CASCADE"),
+        nullable=False
+    )
+    seller_id = db.Column(
+        db.Integer,
+        db.ForeignKey("user.id", ondelete="CASCADE"),
+        nullable=False
+    )
 
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     status = db.Column(conversation_status_enum, default='open', nullable=False)
@@ -62,7 +70,11 @@ class Message(db.Model):
         nullable=False
     )
 
-    sender_id = db.Column(db.String(255), nullable=False)
+    sender_id = db.Column(
+        db.Integer,
+        db.ForeignKey("user.id", ondelete="CASCADE"),
+        nullable=False
+    )
     type = db.Column(message_type_enum, nullable=False, default='text')
     content = db.Column(db.String(500), nullable=True)
 
@@ -93,3 +105,10 @@ class Attachment(db.Model):
 
     file_url = db.Column(db.String(500), nullable=False)
     type = db.Column(message_type_enum, nullable=False, default="attachment")
+
+class User(db.Model):
+    __tablename__ = "user"
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+
+    first_name = db.Column(db.String(255), nullable=False)
+    last_name = db.Column(db.String(255), nullable=False)

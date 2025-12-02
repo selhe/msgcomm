@@ -1,3 +1,33 @@
+body.light {
+  --scroll-track: #d3d6d3;
+  --scroll-thumb: #444444;
+}
+
+body.dark {
+  --scroll-track: #222222;
+  --scroll-thumb: #333333;
+}
+
+/*For chrome*/
+body.light .container::-webkit-scrollbar-track,
+body.dark .container::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+body.light .container::-webkit-scrollbar-thumb,
+body.dark .container::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+}
+
+/*For FireFox*/
+body.light .container {
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+body.dark .container {
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
 html {
   overflow: hidden;
 }

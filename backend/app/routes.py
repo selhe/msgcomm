@@ -1,15 +1,16 @@
 from flask import Blueprint, request, jsonify
 from datetime import datetime
 from . import db
-from .models import Conversation, Message, Attachment
+from .models import Conversation, Message, Attachment, User
+from sqlalchemy import or_
 import os
 
-bp = Blueprint("routes", __name__)
+bp = Blueprint("routes", __name__, url_prefix="/api")
 
 # -------------------------------------------
 # CREATE A NEW CONVERSATION
 # -------------------------------------------
-@bp.route("/api/conversations", methods=["POST"])
+@bp.route("/conversations", methods=["POST"])
 def create_conversation():
     data = request.get_json()
 
@@ -34,11 +35,23 @@ def create_conversation():
 
 
 # -------------------------------------------
-# GET ALL CONVERSATIONS
+# GET ALL CONVERSATIONS BY USER ID
 # -------------------------------------------
-@bp.route("/api/conversations", methods=["GET"])
+@bp.route("/conversations", methods=["GET"])
 def get_conversations():
-    conversations = Conversation.query.all()
+
+    user_id = request.args.get("user_id")
+
+    if not user_id:
+        return jsonify({"error": "user_id is required"}), 400
+
+    conversations = db.session.query(Conversation).filter(
+        or_(
+            Conversation.seller_id == user_id,
+            Conversation.buyer_id == user_id
+        )
+    ).all()
+
     out = []
 
     for c in conversations:
@@ -61,7 +74,7 @@ def get_conversations():
 # -------------------------------------------
 # SEND A MESSAGE IN A CONVERSATION
 # -------------------------------------------
-@bp.route("/api/conversations/<int:conversation_id>/messages", methods=["POST"])
+@bp.route("/conversations/<int:conversation_id>/messages", methods=["POST"])
 def send_message(conversation_id):
     data = request.get_json()
 
@@ -95,7 +108,7 @@ def send_message(conversation_id):
 # -------------------------------------------
 # GET ALL MESSAGES FOR A CONVERSATION
 # -------------------------------------------
-@bp.route("/api/conversations/<int:conversation_id>/messages", methods=["GET"])
+@bp.route("/conversations/<int:conversation_id>/messages", methods=["GET"])
 def get_messages(conversation_id):
     msgs = Message.query.filter_by(conversation_id=conversation_id)\
                         .order_by(Message.created_at.asc())\
@@ -117,7 +130,7 @@ def get_messages(conversation_id):
 # -------------------------------------------
 # ADD ATTACHMENT TO MESSAGE
 # -------------------------------------------
-@bp.route("/api/messages/<int:message_id>/attachments", methods=["POST"])
+@bp.route("/messages/<int:message_id>/attachments", methods=["POST"])
 def upload_attachment(message_id):
     if "file" not in request.files:
         return jsonify({"error": "file_url required"}), 400
@@ -142,3 +155,45 @@ def upload_attachment(message_id):
     db.session.commit()
 
     return jsonify({"attachment_id": attach.id}), 201
+
+# -------------------------------------------
+# ADD USER
+# -------------------------------------------
+@bp.route("/users", methods=["POST"])
+def create_user():
+    data = request.get_json()
+
+    if "first_name" not in data or "last_name" not in data:
+        return jsonify({"error": "needs first name and last name"}), 400
+    
+    user = User(
+        first_name=data["first_name"],
+        last_name=data["last_name"]
+    )
+
+    db.session.add(user)
+    db.session.commit()
+
+    return jsonify({"user_id": user.id}), 201
+
+# -------------------------------------------
+# GET USER DATA
+# -------------------------------------------
+@bp.route("/users/<int:user_id>", methods=["GET"])
+def get_user_data_by_id(user_id):
+
+    user = db.session.get(User, user_id)
+    if not user:
+        return jsonify({"error": "user id not found"}), 400
+    
+    out = {
+        "first_name": user.first_name,
+        "last_name": user.last_name
+    }
+    
+    return jsonify(out), 200
+    
+    
+
+
+
