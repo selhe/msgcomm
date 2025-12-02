@@ -120,6 +120,7 @@ def send_message(conversation_id):
     )
 
     db.session.add(msg)
+    db.session.flush()
 
     # Update conversation metadata
     conv = Conversation.query.get(conversation_id)
