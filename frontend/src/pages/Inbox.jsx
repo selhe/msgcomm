@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { ThemeContext } from "../components/ThemeContext";
+import { ThemeContext } from "../context/ThemeContext";
 import { ConversationContext } from "../context/ConversationContext";
 import { UserContext } from "../context/UserContext";
 

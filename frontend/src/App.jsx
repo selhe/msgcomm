@@ -1,7 +1,7 @@
 import "./styles/App.css";
 import Inbox from "./pages/Inbox";
 import Message from "./pages/Message";
-import { ThemeContext, ThemeProvider } from "./components/ThemeContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { UserProvider } from "./context/UserContext";
 import { ConversationProvider } from "./context/ConversationContext";
 
