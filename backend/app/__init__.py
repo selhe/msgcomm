@@ -16,8 +16,7 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     # ⭐ FIXED CORS CONFIG
-    # CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=False)
-    CORS(app)
+    CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=False)
 
     # Init extensions
     db.init_app(app)
