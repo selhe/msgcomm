@@ -1,4 +1,5 @@
 import Conversation from "./Conversation";
+import profile from "../assets/profile.svg";
 
 export default function ConversationList({ conversations, onSelect }) {
   console.log("LIST RECEIVED:", conversations);
@@ -15,7 +16,7 @@ export default function ConversationList({ conversations, onSelect }) {
         <Conversation
           key={conv.id}
           id={conv.id}
-          image={"/default.png"}
+          image={profile}
           firstName={conv.buyer_id}
           lastName={conv.seller_id}
           prevMessage={conv.last_message_id ? "Message..." : ""}

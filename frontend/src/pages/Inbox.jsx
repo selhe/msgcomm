@@ -1,73 +1,42 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ThemeContext } from "../components/ThemeContext";
+import { ConversationContext } from "../context/ConversationContext";
+import { UserContext } from "../context/UserContext";
 
-import Conversation from "../components/Conversation";
-import profile from "../assets/profile.svg";
-import hamburgerMenu from "../assets/hamburder-menu.svg";
+import ConversationList from "../components/ConversationList";
 import SearchBar from "../components/SearchBar";
+import hamburgerMenu from "../assets/hamburder-menu.svg";
+
 import "../styles/Inbox.css";
 
 const Inbox = () => {
-  const testConversations = [
-    {
-      firstName: "John",
-      lastName: "Doe",
-      prevMessage:
-        "Hi there, I'm interested in buying a pair of shoes from you",
-    },
-    {
-      firstName: "Jane",
-      lastName: "Doe",
-      prevMessage: "Why aren't you responding...",
-    },
-    {
-      firstName: "Bob",
-      lastName: "Jones",
-      prevMessage: "Wait, do you think you can do $50 instead of $70?",
-    },
-    {
-      firstName: "John2",
-      lastName: "Doe",
-      prevMessage: "I'm confused, so you can't sell me those shoes?",
-    },
-    {
-      firstName: "Jane",
-      lastName: "Doe",
-      prevMessage: "Why aren't you responding...",
-    },
-    {
-      firstName: "Bob",
-      lastName: "Jones",
-      prevMessage: "Wait, do you think you can do $50 instead of $70?",
-    },
-    {
-      firstName: "John2",
-      lastName: "Doe",
-      prevMessage: "I'm confused, so you can't sell me those shoes?",
-    },
-    {
-      firstName: "Jane",
-      lastName: "Doe",
-      prevMessage: "Why aren't you responding...",
-    },
-    {
-      firstName: "Bob",
-      lastName: "Jones",
-      prevMessage: "Wait, do you think you can do $50 instead of $70?",
-    },
-    {
-      firstName: "John2",
-      lastName: "Doe",
-      prevMessage: "I'm confused, so you can't sell me those shoes?",
-    },
-  ];
 
-  const [conversations, setConversations] = useState(testConversations);
-  const [filteredConversations, setFilteredConversations] =
-    useState(conversations);
+  const {theme, setTheme} = useContext(ThemeContext);
+  const {userId} = useContext(UserContext);
+  const {setConversationId} = useContext(ConversationContext);
+
+  const[conversations, setConversations] = useState([]);
+  const[filteredConversations, setFilteredConversations] = useState([]);
   const [showHamburgerMenu, setHamburgerMenu] = useState(false);
   const [menuScreen, setMenuScreen] = useState("main");
-  const { theme, setTheme } = useContext(ThemeContext);
+
+  useEffect(() => {
+    async function load(){
+      if (!userId) return;
+
+      try {
+        const res = await fetch(
+          `http://localhost:5000/api/conversations?user_id=${userId}`
+        );
+        const data = await res.json();
+        setConversations(data);
+        setFilteredConversations(data);
+      } catch (err) {
+        console.error("Failed to load conversations:", err);
+      }
+    }
+    load();
+  }, [userId]);
 
   return (
     <div className="inbox-container">
@@ -144,17 +113,13 @@ const Inbox = () => {
         conversations={conversations}
         setFilteredConversations={setFilteredConversations}
       />
-      <div className="inbox-list">
-        {filteredConversations.map((person, index) => (
-          <Conversation
-            key={person.firstName + person.lastName + index}
-            image={profile}
-            firstName={person.firstName}
-            lastName={person.lastName}
-            prevMessage={person.prevMessage}
-          />
-        ))}
-      </div>
+      <ConversationList
+        conversations={filteredConversations}
+        onSelect={(id) => {
+          console.log("Selected conversation:", id);
+          setConversationId(id);
+        }}
+      />
     </div>
   );
 };
