@@ -1,10 +1,12 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useContext } from "react";
 import "../styles/TextBox.css";
 import send from "../assets/send.svg";
 import upload_button from "../assets/upload-button.svg";
 import upload_files from "../assets/upload-files.svg";
+import { sendMessageByConversationAndUserId } from "../services/message";
+import { UserContext } from "../context/UserContext";
+import { sendAttachmentByMessageId } from "../services/attachment";
 
-let sender_id = 1;
 let conversation_id = 1;
 
 const TextBox = () => {
@@ -12,6 +14,7 @@ const TextBox = () => {
   const [files, setFiles] = useState([]);
   const [isSending, setIsSending] = useState(false);
   const [showMediaMenu, setMediaMenu] = useState(false);
+  const { userId } = useContext(UserContext);
 
   const uploadMenuRef = useRef(null);
 
@@ -27,41 +30,17 @@ const TextBox = () => {
     setIsSending(true);
     console.log(`sending: ${text}`);
 
-    // SEND MESSAGE LOGIC HERE
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/conversations/" +
-          conversation_id +
-          "/messages",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            sender_id,
-            content: text || "",
-            type: files.length > 0 ? "attachment" : "text",
-          }),
-        }
+      const msgData = await sendMessageByConversationAndUserId(
+        conversation_id,
+        userId,
+        text || "",
+        files.length > 0 ? "attachment" : "text"
       );
-
-      const msgData = await response.json();
       const messageId = msgData.message_id;
       console.log("Message saved:", msgData.content);
 
-      for (const file of files) {
-        const fileData = new FormData();
-        fileData.append("file", file);
-
-        await fetch(
-          "http://localhost:5000/api/messages/" + messageId + "/attachments",
-          {
-            method: "POST",
-            body: fileData,
-          }
-        );
-      }
+      sendAttachmentByMessageId(files, messageId);
 
       setText("");
       setFiles([]);
