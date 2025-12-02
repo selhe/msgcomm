@@ -1,9 +1,10 @@
 from flask import Blueprint, request, jsonify
 from datetime import datetime
-from . import db
+from . import socketio, db
 from .models import Conversation, Message, Attachment, User, Listing
 from sqlalchemy import or_, desc
 import os
+from flask_socketio import emit, join_room, leave_room
 
 bp = Blueprint("routes", __name__, url_prefix="/api")
 

@@ -9,6 +9,7 @@ import hamburgerMenu from "../assets/hamburder-menu.svg";
 
 import "../styles/Inbox.css";
 import { getConversationsByUserId } from "../services/conversation";
+import { socket } from "../services/socket";
 
 const Inbox = () => {
   const { theme, setTheme } = useContext(ThemeContext);
@@ -21,18 +22,53 @@ const Inbox = () => {
   const [menuScreen, setMenuScreen] = useState("main");
 
   useEffect(() => {
-    async function load() {
-      if (!userId) return;
+    if (!userId) return;
 
-      try {
-        const data = await getConversationsByUserId(userId);
-        setConversations(data);
-        setFilteredConversations(data);
-      } catch (err) {
-        console.error("Failed to load conversations:", err);
-      }
+    async function load() {
+      const data = await getConversationsByUserId(userId);
+      setConversations(data);
+      setFilteredConversations(data);
     }
+
     load();
+
+    const handleConversationUpdated = (updatedConv) => {
+      setConversations((prev) => {
+        const existingIndex = prev.findIndex((c) => c.id === updatedConv.id);
+
+        console.log("hi", prev);
+
+        let next;
+        if (existingIndex === -1) {
+          next = [...prev, updatedConv];
+        } else {
+          next = [...prev];
+          next[existingIndex] = {
+            ...next[existingIndex],
+            ...updatedConv,
+          };
+        }
+
+        next.sort((a, b) => {
+          const da = a.last_message_date
+            ? new Date(a.last_message_date).getTime()
+            : 0;
+          const db = b.last_message_date
+            ? new Date(b.last_message_date).getTime()
+            : 0;
+          return db - da;
+        });
+        setFilteredConversations(next);
+
+        return next;
+      });
+    };
+
+    socket.on("conversation_updated", handleConversationUpdated);
+
+    return () => {
+      socket.off("conversation_updated", handleConversationUpdated);
+    };
   }, [userId]);
 
   return (

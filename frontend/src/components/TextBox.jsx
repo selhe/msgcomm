@@ -6,8 +6,8 @@ import upload_files from "../assets/upload-files.svg";
 import { sendMessageByConversationAndUserId } from "../services/message";
 import { UserContext } from "../context/UserContext";
 import { sendAttachmentByMessageId } from "../services/attachment";
-
-let conversation_id = 1;
+import { socket } from "../services/socket";
+import { ConversationContext } from "../context/ConversationContext";
 
 const TextBox = () => {
   const [text, setText] = useState("");
@@ -15,38 +15,53 @@ const TextBox = () => {
   const [isSending, setIsSending] = useState(false);
   const [showMediaMenu, setMediaMenu] = useState(false);
   const { userId } = useContext(UserContext);
+  const { conversationId } = useContext(ConversationContext);
 
   const uploadMenuRef = useRef(null);
 
   const sendMessage = async () => {
-    // Check if text and attachments are empty
-    const hasText = text.trim().length > 0;
+    const trimmed = text.trim();
+    const hasText = trimmed.length > 0;
     const hasFiles = files.length > 0;
+
     if (!hasText && !hasFiles) {
-      console.log(`cannot send empty message`);
+      console.log("cannot send empty message");
       return;
     }
 
     setIsSending(true);
-    console.log(`sending: ${text}`);
+    console.log(`sending: ${trimmed}`);
 
     try {
-      const msgData = await sendMessageByConversationAndUserId(
-        conversation_id,
-        userId,
-        text || "",
-        files.length > 0 ? "attachment" : "text"
+      console.log(
+        `conversation_id: ${conversationId}\nsender_id: ${userId}\ncontent: ${trimmed}`
       );
-      const messageId = msgData.message_id;
-      console.log("Message saved:", msgData.content);
 
-      sendAttachmentByMessageId(files, messageId);
-
-      setText("");
-      setFiles([]);
+      socket.emit(
+        "send_message",
+        {
+          conversation_id: conversationId,
+          sender_id: userId,
+          content: trimmed || "",
+        },
+        async (data) => {
+          try {
+            if (hasFiles && data?.id) {
+              const messageId = data.id;
+              console.log("Message saved:", trimmed);
+              await sendAttachmentByMessageId(files, messageId);
+            }
+          } catch (err) {
+            console.error("Error sending attachments:", err);
+          } finally {
+            setText("");
+            setFiles([]);
+            setIsSending(false);
+          }
+        }
+      );
     } catch (error) {
       console.error("Error sending message: ", error);
-    } finally {
       setIsSending(false);
     }
   };

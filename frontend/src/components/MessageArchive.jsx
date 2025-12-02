@@ -3,6 +3,7 @@ import { useEffect, useState, useRef, useContext } from "react";
 import { fetchMessages, getMessagesByConversation } from "../services/message";
 import { UserContext } from "../context/UserContext";
 import { API_URL } from "../services/api";
+import { socket } from "../services/socket";
 
 export default function MessageArchive({ conversationId }) {
   const [messages, setMessages] = useState([]);
@@ -18,13 +19,35 @@ export default function MessageArchive({ conversationId }) {
   );
 
   useEffect(() => {
-    async function load() {
-      if (!conversationId) return;
-      const data = await getMessagesByConversation(conversationId);
-      setMessages(data);
-    }
-    load();
-  }, [conversationId]);
+    if (!conversationId) return;
+
+    let isMounted = true;
+
+    const handleNewMessage = (msg) => {
+      setMessages((prev) => [...prev, msg]);
+    };
+
+    socket.emit("join_conversation", { conversation_id: conversationId });
+    console.log(`joined conversation id ${conversationId}`);
+
+    socket.on("new_message", handleNewMessage);
+
+    (async () => {
+      try {
+        const data = await getMessagesByConversation(conversationId);
+        if (!isMounted) return;
+        setMessages(data);
+      } catch (err) {
+        console.error("Failed to load messages: ", err);
+      }
+    })();
+
+    return () => {
+      isMounted = false;
+      socket.emit("leave_conversation", { conversation_id: conversationId });
+      socket.off("new_message", handleNewMessage);
+    };
+  }, [conversationId, socket]);
 
   const handleToggleTimeStamp = (index) => {
     setVisibleTimeStamps((prev) => {
