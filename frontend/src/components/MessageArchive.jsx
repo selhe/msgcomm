@@ -21,7 +21,6 @@ export default function MessageArchive({ conversationId }) {
       if (!conversationId) return;
       const data = await getMessagesByConversation(conversationId);
       setMessages(data);
-      console.log(data);
     }
     load();
   }, [conversationId]);

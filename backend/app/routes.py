@@ -72,6 +72,32 @@ def get_conversations():
 
     return jsonify(out), 200
 
+# -------------------------------------------
+# GET ALL CONVERSATIONS BY CONVERSATION ID
+# -------------------------------------------
+@bp.route("/conversations/<int:cid>", methods=["GET"])
+def get_conversation_by_id(cid):
+
+    if not cid:
+        return jsonify({"error": "conversation_id is required"}), 400
+
+    conversation = db.session.query(Conversation).filter(Conversation.id == cid).one()
+
+    out = {
+        "id": conversation.id,
+        "item_id": conversation.item_id,
+        "buyer_id": conversation.buyer_id,
+        "seller_id": conversation.seller_id,
+        "created_at": conversation.created_at.isoformat(),
+        "last_message_id": conversation.last_message_id,
+        "last_message_date": conversation.last_message_date.isoformat() if conversation.last_message_date else None,
+        "buyer_unread_count": conversation.buyer_unread_count,
+        "seller_unread_count": conversation.seller_unread_count,
+        "status": conversation.status
+    }
+
+    return jsonify(out), 200
+
 
 # -------------------------------------------
 # SEND A MESSAGE IN A CONVERSATION
