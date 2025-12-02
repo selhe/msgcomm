@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from "react";
 import profile from "../assets/profile.svg";
-import MasonLogo from "../assets/GMU-logo.png";   // ✅ IMPORTED LOGO
+import MasonLogo from "../assets/GMU-logo.png"; // ✅ IMPORTED LOGO
 import { getUserDataById } from "../services/user";
 import { ConversationContext } from "../context/ConversationContext";
 import { getConversationById } from "../services/conversation";
@@ -35,13 +35,18 @@ const MessageHeader = () => {
   }, [conversationId, userId]);
 
   return (
-    <div className="message-header" style={{
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between" 
-    }}>
-      
-      <button className="profile-button" style={{ display: "flex", alignItems: "center" }}>
+    <div
+      className="message-header"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+      }}
+    >
+      <button
+        className="profile-button"
+        style={{ display: "flex", alignItems: "center" }}
+      >
         <img src={profilePic} alt="pfp" className="profile-image" />
         {recipient ? recipient.first_name + " " + recipient.last_name : ""}
       </button>
