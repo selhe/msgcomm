@@ -5,10 +5,12 @@ import { getUserDataById } from "../services/user";
 import { ConversationContext } from "../context/ConversationContext";
 import { getConversationById } from "../services/conversation";
 import { UserContext } from "../context/UserContext";
+import { getListingById } from "../services/listing";
 
 const MessageHeader = () => {
   const [profilePic, setProfilePic] = useState(profile);
   const [recipient, setRecipient] = useState(null);
+  const [listing, setListing] = useState("Unknown Listing");
 
   const { conversationId } = useContext(ConversationContext);
   const { userId } = useContext(UserContext);
@@ -29,6 +31,8 @@ const MessageHeader = () => {
             : conversation.seller_id;
 
         setRecipient(await getUserDataById(recipientId));
+
+        setListing(await getListingById(conversation.item_id));
       }
     }
     load();
@@ -48,7 +52,17 @@ const MessageHeader = () => {
         style={{ display: "flex", alignItems: "center" }}
       >
         <img src={profilePic} alt="pfp" className="profile-image" />
-        {recipient ? recipient.first_name + " " + recipient.last_name : ""}
+        <h2>
+          Chatting with:
+          {recipient
+            ? " " + recipient.first_name + " " + recipient.last_name
+            : " Unkown User"}
+        </h2>
+        <br></br>
+        <h3>
+          Item:
+          {listing ? " " + listing.title : " Unknown Listing"}
+        </h3>
       </button>
 
       <img
