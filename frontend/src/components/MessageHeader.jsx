@@ -52,14 +52,14 @@ const MessageHeader = () => {
         style={{ display: "flex", alignItems: "center" }}
       >
         <img src={profilePic} alt="pfp" className="profile-image" />
-        <h2>
+        <h2 style={{ color: "#ffc733;" }}>
           Chatting with:
           {recipient
             ? " " + recipient.first_name + " " + recipient.last_name
-            : " Unkown User"}
+            : " Unknown User"}
         </h2>
         <br></br>
-        <h3>
+        <h3 style={{ color: "#ffc733;" }}>
           Item:
           {listing ? " " + listing.title : " Unknown Listing"}
         </h3>
