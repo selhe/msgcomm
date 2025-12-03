@@ -84,11 +84,11 @@ body.dark {
 }
 
 .btn {
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   background-color: rgb(238, 179, 58);
   border-radius: 50%;
-  margin-right: 10px;
+  margin-right: -10px;
 
   padding: 0;
   margin-top: 2px;

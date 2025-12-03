@@ -10,10 +10,6 @@ export default function MessageArchive({ conversationId }) {
   const bottomRef = useRef(null);
   const { userId } = useContext(UserContext);
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-
   const [visibleTimeStamps, setVisibleTimeStamps] = useState(
     new Array(messages.length).fill(false)
   );
@@ -48,6 +44,11 @@ export default function MessageArchive({ conversationId }) {
       socket.off("new_message", handleNewMessage);
     };
   }, [conversationId, socket]);
+
+  /* AUTO SCROLL */
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const handleToggleTimeStamp = (index) => {
     setVisibleTimeStamps((prev) => {
