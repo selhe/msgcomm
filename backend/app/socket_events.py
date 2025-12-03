@@ -82,6 +82,7 @@ def handle_send_message(data):
 
     last_msg_payload = {
         "id": msg.id,
+        "conversation_id": cid,
         "sender_id": msg.sender_id,
         "type": msg.type,
         "content": msg.content,

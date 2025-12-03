@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from "react";
 import profile from "../assets/profile.svg";
-import MasonLogo from "../assets/GMU-logo.png"; // ✅ IMPORTED LOGO
+import MasonLogo from "../assets/GMU-logo.png";
 import { getUserDataById } from "../services/user";
 import { ConversationContext } from "../context/ConversationContext";
 import { getConversationById } from "../services/conversation";

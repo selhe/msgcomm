@@ -5,7 +5,7 @@ import { socket } from "../services/socket";
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-  const [userId, setUserId] = useState(1);
+  const [userId, setUserId] = useState(2);
 
   useEffect(() => {
     if (!userId) return;
