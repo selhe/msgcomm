@@ -32,7 +32,7 @@ export default function ConversationList({ conversations, onSelect }) {
             lastMessageContent = messages[messages.length - 1].content;
           }
         } catch {
-          lastMessageContent = "Message";
+          lastMessageContent = "";
         }
 
         results.push({
