@@ -14,7 +14,6 @@ export default function ConversationList({ conversations, onSelect }) {
       const results = [];
 
       for (const conv of conversations) {
-        // ---- Get OTHER user ----
         const otherUserId =
           conv.seller_id === userId ? conv.buyer_id : conv.seller_id;
 
@@ -33,7 +32,7 @@ export default function ConversationList({ conversations, onSelect }) {
             lastMessageContent = messages[messages.length - 1].content;
           }
         } catch {
-          lastMessageContent = "Message...";
+          lastMessageContent = "Message";
         }
 
         results.push({
