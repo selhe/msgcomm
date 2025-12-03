@@ -37,11 +37,6 @@ body.dark {
   color: #ffc733;
 }
 
-.message-header button h2,
-h3 {
-  color: #ffc733;
-}
-
 button img {
   object-fit: contain;
 }
